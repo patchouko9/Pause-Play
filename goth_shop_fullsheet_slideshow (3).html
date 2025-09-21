@@ -1,0 +1,201 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight Veil Emporium Full-Sheet Slideshow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/theme/black.min.css">
+    <style>
+        .reveal {
+            font-family: 'Cinzel', serif;
+            color: #f5e6e6;
+            background-color: rgba(0, 0, 0, 0.95);
+        }
+        .reveal h1 {
+            color: #b22222;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.9);
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            text-align: center;
+        }
+        .reveal p {
+            font-size: 0.9em;
+            line-height: 1.5;
+            text-align: left;
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #4b1c1c;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(178, 34, 34, 0.3);
+            max-height: 65vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #b22222 rgba(0, 0, 0, 0.5);
+            word-wrap: break-word;
+        }
+        .reveal p::-webkit-scrollbar {
+            width: 8px;
+        }
+        .reveal p::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.5);
+        }
+        .reveal p::-webkit-scrollbar-thumb {
+            background: #b22222;
+            border-radius: 4px;
+        }
+        .reveal .slides section {
+            height: auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .slide-background {
+            background-size: cover;
+            background-position: center;
+            opacity: 0.7;
+        }
+        .intro-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?raven,crimson,moon,gothic');
+        }
+        .shay-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?vampire,velvet,black');
+        }
+        .cjay-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?gothic,shadow,mist');
+        }
+        .xander-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?skull,tech,dark');
+        }
+        .team-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?candle,black,filigree');
+        }
+        .budget-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?skull,filigree,shadow');
+        }
+        .timeline-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?candle,mist,gothic');
+        }
+        .call-bg {
+            background-image: url('https://source.unsplash.com/random/1600x900?graveyard,fog,raven');
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <section data-background="intro-bg">
+                <h1>Welcome to the Crypt</h1>
+                <p>Yo, Shay, C-Jay, Xander—Let’s Conjure a Goth Shop That Slays!<br>
+                What’s good, you three moonlit lovebirds? Y’all are like a gothic rom-com sequel, ready to haunt Shopify with a store creepier than a midnight séance gone wrong. We’re startin’ with $2k to spin up this e-comm crypt by Nov 21, 2025, catchin’ holiday weirdos throwin’ cash for your spooky wares. If the vibes are right and sales are poppin’, we can pump more coin into this beast—think bigger batches or flashier ads. Your quest? Dream up a store theme darker than your combined wardrobes and 3-5 products—private label (slap your cursed logo on cheap tees or mugs) or custom (like, DIY bat pins, but only if the profits don’t vanish like a ghost). I’m bringin’ snacks and spooky ambiance for our brainstorm—think black velvet vibes and maybe some skull-shaped cookies. Keep it grim, keep it sellable, and don’t blow the budget on a glow-in-the-dark vampire throne! 🦇😂</p>
+            </section>
+            <section data-background="shay-bg">
+                <h1>Shay: Gloom Glam Enchanter</h1>
+                <p>Shay (Gloom Glam Enchanter): You’re the aesthetic witch—make the store feel like a vampire’s secret lair. Pitch product designs with the gang: private label (black hoodies with a “raven’s curse” logo?) or custom (hand-stitched pentagram patches?). Mock ‘em in Canva, unless you’re busy hexin’ your art supplies.</p>
+            </section>
+            <section data-background="cjay-bg">
+                <h1>C-Jay: Doom Hype Sorceress</h1>
+                <p>C-Jay (Doom Hype Sorceress): You’re the trend-sniffin’ queen—scout what goths crave (spiked chokers? Coffin-shaped soaps?). Pitch product ideas with the crew, and write blurbs so moody they’d make Dracula swoon. Hype it on #GothTok with your “we dreamed this in a crypt” trio energy.</p>
+            </section>
+            <section data-background="xander-bg">
+                <h1>Xander: Tech Crypt Validator</h1>
+                <p>Xander (Tech Crypt Validator): You’re the tech ghoul keepin’ our site from crashin’ like a bad Ouija sesh. Build the Shopify store, plug in apps like Printify for private label ease. Big job: After the group huddle, you validate ideas—check costs vs. profits (can we dropship that skull candle cheap? Custom pins worth $10 to sell for $30?). Make it load faster than a vampire dodgin’ sunlight.</p>
+            </section>
+            <section data-background="team-bg">
+                <h1>Team Goth Huddle</h1>
+                <p>This is a team jam—meet as equals, vibe off each other’s dark magic, and pitch 3-5 killer ideas together over snacks. Xander’s validation comes after the huddle, ensurin’ we don’t bet the crypt on flops. Private label’s the safe spell (low cost, quick cash), custom’s lit if it’s cheap and slays. If sales start sparklin’ like glitter in a graveyard, we’ll scale up—more product runs or ads, no cap!</p>
+            </section>
+            <section data-background="budget-bg">
+                <h1>Budget & Plan (No Splurgin’ on Haunted Chandeliers—Yet)</h1>
+                <p>We’re kickin’ off with $2k to make this haunt profitable, but if the goth gods smile and sales are fire, we’ll pour in more for bigger batches or flashier vibes. Here’s the starter breakdown:<br>
+                * Tech/Shopify: $100-150 (starter plan, domain, free apps like Oberlo). Xander, keep it chill, no codin’ in ancient runes.<br>
+                * Design/Tools: $300-500 (Canva free, blanks for private label, or cheap DIY kits for custom). Shay, grab dollar-store sparkles—save the $100 glitter for later.<br>
+                * Products: $800-1,000 (20-30 private label tees or 10 custom pins). Think $3 mugs sold as $25 “midnight venom” cups. Custom? Xander validates if TikTok goths go wild for it.<br>
+                * Marketing: $200-300 (organic IG reels, $50 ad test). C-Jay, make those “we crafted this in a crypt” vids pop off.<br>
+                * Misc: $100-200 (black tissue packagin’, wax seals for spooky cred). Snacks and ambiance on me—no budget hit for bat-shaped cookies!<br>
+                Scale-Up Plan: If we’re sellin’ 50+ units by mid-Nov or #GothTok’s blowin’ up, we can bump to $3k-$5k—more private label stock (100 tees?) or custom runs (50 pins?). Xander’s validation keeps us grounded.</p>
+            </section>
+            <section data-background="timeline-bg">
+                <h1>Timeline & Necromancy Tips</h1>
+                <p>Timeline’s tighter than a gothic corset:<br>
+                * Week 1-2 (Sep 21 - Oct 5): Group brainstorm over snacks—pitch 3 products (like private label pentagram totes). Xander validates post-huddle.<br>
+                * Month 1 (Oct 6 - Oct 21): Build the site, craft samples (private label = ez, custom = small batch). Test it like it’s a cursed mirror.<br>
+                * Month 2 (Oct 22 - Nov 21): Soft launch, tweak the duds, go live for Black Friday’s goth gold rush. If sales slay, we scale!<br>
+                Level Up Your E-Comm Necromancy<br>
+                New to sellin’ spooky stuff? No stress—you’re scarier than a Shopify glitch. Check these freebies to avoid lookin’ like you shop at a normie mall:<br>
+                * Shopify Academy - Free vids on store setup, product picks, and marketin’ without sellin’ your soul to capitalism.<br>
+                * Oberlo Blog - Dropship hacks for private label—find $2 tees to brand as “Crypt Chic.”<br>
+                * Printify Guides - POD tips to slap your designs on mugs, tees, or existential dread.<br>
+                * Etsy Goth Market - Snoop what’s hot—spooky pins are sellin’ like cursed talismans.<br>
+                * Think With Google - Free data to see if goths want your vampire wine charms.</p>
+            </section>
+            <section data-background="call-bg">
+                <h1>Make This Graveyard a Goldmine</h1>
+                <p>Your trio’s love is the black magic—turn your goth bond into a store so dark, even the bats wanna shop. Huddle together, pitch bold over snacks, and let Xander validate what’ll make bank. Don’t bankrupt us on custom gargoyle coasters, tho. Weekly check-ins to keep the chaos cute, with me droppin’ the spooky snacks and vibes. Got questions? Scream into the void (or DM). Let’s make this shop so goth, the moon needs shades! 🖤💀<br>
+                * The Shadowy Overlord (No Name, Just Snacks & Vibes)</p>
+            </section>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.3.1/reveal.min.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            transition: 'zoom',
+            backgroundTransition: 'zoom',
+            width: '100%',
+            height: '100%',
+            controls: true,
+            progress: true,
+            center: false,
+            margin: 0.05,
+            minScale: 0.7,
+            maxScale: 1.5
+        });
+    </script>
+</body>
+</html>
